@@ -1,0 +1,17 @@
+const Card = ({item}) => {
+    return (
+        <div className="col-md-4">
+            <div className="row mb-5">
+                <div className="col-md-4">
+                    <img src={item.foto} alt={item.nombre} className="img-fluid" />
+                </div>
+                <div className="col-md-8">
+                    <p><b>${item.precio}</b><br /><b>{item.nombre}</b><br /><span className="text-secondary fw-light">{item.detalles.slice(0, 50) + "..."}</span></p>
+                    <p><button className="btn text-white bg-dark">Agregar</button></p>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default Card

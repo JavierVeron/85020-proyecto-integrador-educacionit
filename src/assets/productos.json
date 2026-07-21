@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "nombre": "Combo Kentucky Coronel",
+    "precio": 8900,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Sandwich Kentucky Coronel (Pan brioche, pechuga empanada, salsa coronel, pepinos) + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 17,
+    "envio": false
+  },
+  {
+    "id": 2,
+    "nombre": "Combo Box Zinger",
+    "precio": 10500,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Sandwich Zinger picante + 1 Pieza de Pollo Crispy + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 5,
+    "envio": true
+  },
+  {
+    "id": 3,
+    "nombre": "Combo Stacker Doble",
+    "precio": 9800,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Sandwich Stacker Doble con tocino y queso + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 15,
+    "envio": false
+  },
+  {
+    "id": 4,
+    "nombre": "Combo 3 Piezas de Pollo",
+    "precio": 8200,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "3 Piezas de Pollo crujiente u original + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 16,
+    "envio": true
+  },
+  {
+    "id": 5,
+    "nombre": "Combo Strips x5",
+    "precio": 7900,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "5 Tiras de pechuga empanadas (Strips) + 1 Salsa a elección + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 6,
+    "envio": false
+  },
+  {
+    "id": 6,
+    "nombre": "Combo Popcorn Chicken Grande",
+    "precio": 7500,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Porción grande de Popcorn Chicken + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 8,
+    "envio": true
+  },
+  {
+    "id": 7,
+    "nombre": "Combo Twister Tradicional",
+    "precio": 8400,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Wrap Twister con tiras de pollo, lechuga, tomate y mayonesa + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 18,
+    "envio": false
+  },
+  {
+    "id": 8,
+    "nombre": "Combo Twister Americano",
+    "precio": 8700,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Wrap Twister con tiras de pollo, queso, tocino y salsa BBQ + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 19,
+    "envio": false
+  },
+  {
+    "id": 9,
+    "nombre": "Combo BBQ Bacon Burger",
+    "precio": 9200,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Hamburguesa de pollo con queso cheddar, bacon y salsa BBQ + 1 Papas Fritas Regulares + 1 Gaseosa 500ml",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 11,
+    "envio": false
+  },
+  {
+    "id": 10,
+    "nombre": "Combo Box Kentucky Coronel XL",
+    "precio": 11200,
+    "marca": "KFC",
+    "categoria": "Combos Individuales",
+    "detalles": "1 Sandwich Kentucky Coronel + 2 Strips de Pollo + 1 Papas Fritas Regulares + 1 Gaseosa 500ml + 1 Sundae",
+    "foto": "https://www.kfc.com.ar/_next/image?url=https%3A%2F%2Fd7364jmfys2bj.cloudfront.net%2Fproducts%2F2dccd847-c7fa-41ab-b5e7-f10622075fd8_1777619378298.png&w=128&q=75&dpl=dpl_7V1bkRW5EaNBFEGZzwaZ8Qp1dQGv",
+    "stock": 15,
+    "envio": true
+  }
+]
