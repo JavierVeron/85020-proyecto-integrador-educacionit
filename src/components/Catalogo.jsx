@@ -1,24 +1,19 @@
 import { useEffect, useState } from "react";
 import productosJSON from "../assets/productos.json"
 import Card from "./Card"
+import SinProductos from "./SinProductos";
 
 const Catalogo = () => {
     const [productos, setProductos] = useState(productosJSON);
 
+    // Para validar si no hay productos
     /* useEffect(() => {
         setProductos([]);
     }, []) */
 
     if (productos.length == 0) {
         return (
-            <div className="container my-5">
-                <div className="row">
-                    <div className="col text-center">
-                        <p className="fs-1"><i className="bi bi-fork-knife"></i></p>
-                        <h1 className="fw-bold">No se encontaron Productos!</h1>
-                    </div>
-                </div>
-            </div>
+            <SinProductos />
         )
     }
 
