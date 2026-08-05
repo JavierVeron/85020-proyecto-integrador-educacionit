@@ -1,22 +1,23 @@
-import { createContext, useState } from "react";
-import productosJSON from "../../assets/productos.json"
+import { createContext, useEffect, useState } from "react";
+import mockAPI from "../mockAPI";
 
 export const CartContext = createContext("");
 
 const CartContextProvider = ({children}) => {
-    const [productos, setProductos] = useState(productosJSON);
+    const [productos, setProductos] = useState([]);
     const [carrito, setCarrito] = useState([]);
 
-    // Funciones de Productos
-    const generarId = () => {
-        return productos.length + 1
-    }
+    useEffect(() => {
+        (async () => {
+            const response = await mockAPI.get("/productos");
+            setProductos(response.data);
+        })();
+    })
 
-    const agregarProductoContexto = (producto) => {
-        const id = generarId();
-        const nuevoProducto = {id, ...producto};
-        setProductos([...productos, nuevoProducto]);
-        console.log("Se agregó el Producto #" + id);
+    // Funciones de Productos
+    const agregarProductoContexto = async (producto) => {
+        const response = await mockAPI.post("/productos", producto);        
+        console.log("Se agregó el Producto #" + response.data.id);
     }
 
     const editarProductoContexto = (id, item) => {        
