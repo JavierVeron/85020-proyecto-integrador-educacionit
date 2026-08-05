@@ -1,7 +1,8 @@
+import { useContext } from "react"
+import { CartContext } from "./context/CartContext"
+
 const Card = ({item}) => {
-    const agregarProducto = (id) => {
-        console.info("Se agregó al Carrito el Producto #" + id)
-    }
+    const {agregarProductoAlCarrito} = useContext(CartContext);
 
     return (
         <div className="col-md-4">
@@ -11,7 +12,7 @@ const Card = ({item}) => {
                 </div>
                 <div className="col-md-8">
                     <p><b>${item.precio}</b><br /><b>{item.nombre}</b><br /><span className="text-secondary fw-light">{item.detalles.slice(0, 50) + "..."}</span></p>
-                    <p><button className="btn text-white bg-dark" onClick={() => {agregarProducto(item.id)}}>Agregar</button></p>
+                    <p><button className="btn btn-sm btn-dark fw-bold rounded-pill px-3" onClick={() => {agregarProductoAlCarrito(item.id)}}>Agregar</button></p>
                 </div>
             </div>
         </div>

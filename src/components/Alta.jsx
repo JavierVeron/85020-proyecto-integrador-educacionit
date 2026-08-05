@@ -1,9 +1,9 @@
-import productosJSON from "../assets/productos.json"
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import SinProductos from "./SinProductos";
+import { CartContext } from "./context/CartContext";
 
 const Alta = () => {
-    const [productos, setProductos] = useState(productosJSON);
+    const {productos, agregarProductoContexto, editarProductoContexto, eliminarProductoContexto} = useContext(CartContext);
     const [nombre, setNombre] = useState("Sandwich Deluxe");
     const [precio, setPrecio] = useState(14200);
     const [marca, setMarca] = useState("KFC");
@@ -20,15 +20,6 @@ const Alta = () => {
         setHabilitado((nombre != "" && precio != "" && marca != "" && categoria != "" && detalles != "" && foto != "" && stock != "") ? true : false);
     })
 
-    // Para validar si no hay productos
-    /* useEffect(() => {
-        setProductos([]);
-    }, []) */
-
-    const generarId = () => {
-        return productos.length + 1
-    }
-
     const limpiarFormulario = () => {
         setNombre("");
         setPrecio("");
@@ -41,23 +32,13 @@ const Alta = () => {
     }
 
     const agregarProducto = () => {
-        const id = generarId();
-        const producto = {id, nombre, precio, marca, categoria, detalles, foto, stock, envio};
-        setProductos([...productos, producto]);
-        console.log("Se agregó el Producto #" + id);
+        const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
+        agregarProductoContexto(producto);
     }
 
-    const editarProducto = (id) => {
-        const producto = productos.find(item => item.id == idProducto);
-        producto.nombre = nombre;
-        producto.precio = precio;
-        producto.marca = marca;
-        producto.categoria = categoria;
-        producto.detalles = detalles;
-        producto.foto = foto;
-        producto.stock = stock;
-        producto.envio = envio;
-        console.log("Se actualizó el Producto #" + idProducto);
+    const editarProducto = () => {
+        const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
+        editarProductoContexto(idProducto, producto);
         cancelarEdicion();
     } 
 
@@ -80,9 +61,7 @@ const Alta = () => {
         const respuesta = confirm("Desea eliminar el Producto: " + producto.nombre + "?");
 
         if (respuesta) {
-            const productosActualizados = productos.filter(item => item.id != id);
-            setProductos(productosActualizados);
-            console.log("Se eliminó el Producto #" + id);
+           eliminarProductoContexto(id);
         }
     }
 

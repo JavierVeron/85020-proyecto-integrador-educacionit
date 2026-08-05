@@ -1,17 +1,12 @@
-import { useEffect, useState } from "react";
-import productosJSON from "../assets/productos.json"
+import { useContext, useEffect, useState } from "react";
 import Card from "./Card"
 import SinProductos from "./SinProductos";
+import { CartContext } from "./context/CartContext";
 
 const Catalogo = () => {
-    const [productos, setProductos] = useState(productosJSON);
+    const {productos, totalProductos} = useContext(CartContext);
 
-    // Para validar si no hay productos
-    /* useEffect(() => {
-        setProductos([]);
-    }, []) */
-
-    if (productos.length == 0) {
+    if (totalProductos() == 0) {
         return (
             <SinProductos />
         )
