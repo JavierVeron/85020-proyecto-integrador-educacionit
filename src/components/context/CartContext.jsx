@@ -6,36 +6,39 @@ export const CartContext = createContext("");
 const CartContextProvider = ({children}) => {
     const [productos, setProductos] = useState([]);
     const [carrito, setCarrito] = useState([]);
+    const [actualizar, setActualizar] = useState(true);
 
     useEffect(() => {
         (async () => {
-            const response = await mockAPI.get("/productos");
-            setProductos(response.data);
+            if (actualizar) {
+                await obtenerProductos();
+                setActualizar(false);
+            }
         })();
-    })
+    }, [actualizar])
 
     // Funciones de Productos
+    const obtenerProductos = async () => {
+        const response = await mockAPI.get("/productos");
+        setProductos(response.data);
+        return response.data;
+    }
+
     const agregarProductoContexto = async (producto) => {
-        const response = await mockAPI.post("/productos", producto);        
+        const response = await mockAPI.post("/productos", producto);
+        setActualizar(true);  
         console.log("Se agregó el Producto #" + response.data.id);
     }
 
-    const editarProductoContexto = (id, item) => {        
-        const producto = productos.find(item => item.id == id);        
-        producto.nombre = item.nombre;
-        producto.precio = item.precio;
-        producto.marca = item.marca;
-        producto.categoria = item.categoria;
-        producto.detalles = item.detalles;
-        producto.foto = item.foto;
-        producto.stock = item.stock;
-        producto.envio = item.envio;
+    const editarProductoContexto = async (id, item) => {   
+        await mockAPI.put("/productos/" + id, item);
+        setActualizar(true);
         console.log("Se actualizó el Producto #" + id);
     }
 
-    const eliminarProductoContexto = (id) => {
-        const productosActualizados = productos.filter(item => item.id != id);
-        setProductos(productosActualizados);
+    const eliminarProductoContexto = async (id) => {
+        await mockAPI.delete("/productos/" + id);
+        setActualizar(true);
         console.log("Se eliminó el Producto #" + id);
     }
 
@@ -96,7 +99,12 @@ const CartContextProvider = ({children}) => {
         }
     }
 
-    return <CartContext.Provider value={{productos, carrito, agregarProductoContexto, editarProductoContexto, eliminarProductoContexto, totalProductos, agregarProductoAlCarrito, eliminarProductoDelCarrito, vaciarCarrito, totalProductosCarrito, sumaProductosCarrito, aumentarItem, decrementarItem}}>
+    const generarPedidoContexto = async (pedido) => {
+        await mockAPI.post("/pedidos", pedido);
+        console.log("Tu pedido fue enviado correctamente!");
+    }
+
+    return <CartContext.Provider value={{productos, carrito, obtenerProductos, agregarProductoContexto, editarProductoContexto, eliminarProductoContexto, totalProductos, agregarProductoAlCarrito, eliminarProductoDelCarrito, vaciarCarrito, totalProductosCarrito, sumaProductosCarrito, aumentarItem, decrementarItem, generarPedidoContexto}}>
         {children}
     </CartContext.Provider>
 }

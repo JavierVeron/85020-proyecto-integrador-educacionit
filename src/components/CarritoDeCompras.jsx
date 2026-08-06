@@ -1,22 +1,14 @@
 import { useContext } from "react"
 import { CartContext } from "./context/CartContext"
 import { Link } from "react-router-dom";
+import CarritoVacio from "./CarritoVacio";
 
 const CarritoDeCompras = () => {
     const {carrito, eliminarProductoDelCarrito, vaciarCarrito, totalProductosCarrito, sumaProductosCarrito, aumentarItem, decrementarItem} = useContext(CartContext);
 
     if (totalProductosCarrito() == 0) {
         return (
-            <div className="container my-5">
-                <div className="row">
-                    <div className="col text-center">
-                        <p className="fs-1"><i className="bi bi-cart"></i></p>
-                        <h1 className="fw-bold">Tu carrito está vacío</h1>
-                        <p>¿Qué esperas? Explora nuestro menú y empieza a comprar.</p>
-                        <p><Link to={"/"} className="btn btn-dark rounded-pill px-5">Explorar menú</Link></p>
-                    </div>
-                </div>
-            </div>
+            <CarritoVacio />
         )
     }
 
@@ -55,7 +47,7 @@ const CarritoDeCompras = () => {
                             <tr>
                                 <td colSpan={2}><b>Total a Pagar</b></td>
                                 <td><b>${sumaProductosCarrito()}</b></td>
-                                <td colSpan={2}>&nbsp;</td>
+                                <td colSpan={2} className="text-end"><Link to={"/checkout"} className="btn btn-sm btn-dark fw-bold rounded-pill px-3">Checkout</Link></td>
                             </tr>
                         </tbody>
                     </table>

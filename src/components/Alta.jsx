@@ -31,14 +31,14 @@ const Alta = () => {
         setEnvio(false);
     }
 
-    const agregarProducto = () => {
+    const agregarProducto = async () => {
         const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
-        agregarProductoContexto(producto);
+        await agregarProductoContexto(producto);
     }
 
-    const editarProducto = () => {
+    const editarProducto = async () => {
         const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
-        editarProductoContexto(idProducto, producto);
+        await editarProductoContexto(idProducto, producto);
         cancelarEdicion();
     } 
 
@@ -56,12 +56,12 @@ const Alta = () => {
         setEnvio(producto.envio);
     }
 
-    const eliminarItem = (id) => {
+    const eliminarItem = async (id) => {
         const producto = productos.find(item => item.id == id);
         const respuesta = confirm("Desea eliminar el Producto: " + producto.nombre + "?");
 
         if (respuesta) {
-           eliminarProductoContexto(id);
+           await eliminarProductoContexto(id);
         }
     }
 

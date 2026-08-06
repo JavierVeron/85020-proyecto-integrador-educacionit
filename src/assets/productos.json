@@ -1,6 +1,6 @@
 [
   {
-    "id": 1,
+    "id": "1",
     "nombre": "Combo Kentucky Coronel",
     "precio": 8900,
     "marca": "KFC",
@@ -11,7 +11,7 @@
     "envio": false
   },
   {
-    "id": 2,
+    "id": "2",
     "nombre": "Combo Box Zinger",
     "precio": 10500,
     "marca": "KFC",
@@ -22,7 +22,7 @@
     "envio": true
   },
   {
-    "id": 3,
+    "id": "3",
     "nombre": "Combo Stacker Doble",
     "precio": 9800,
     "marca": "KFC",
@@ -33,7 +33,7 @@
     "envio": false
   },
   {
-    "id": 4,
+    "id": "4",
     "nombre": "Combo 3 Piezas de Pollo",
     "precio": 8200,
     "marca": "KFC",
@@ -44,7 +44,7 @@
     "envio": true
   },
   {
-    "id": 5,
+    "id": "5",
     "nombre": "Combo Strips x5",
     "precio": 7900,
     "marca": "KFC",
@@ -55,7 +55,7 @@
     "envio": false
   },
   {
-    "id": 6,
+    "id": "6",
     "nombre": "Combo Popcorn Chicken Grande",
     "precio": 7500,
     "marca": "KFC",
@@ -66,7 +66,7 @@
     "envio": true
   },
   {
-    "id": 7,
+    "id": "7",
     "nombre": "Combo Twister Tradicional",
     "precio": 8400,
     "marca": "KFC",
@@ -77,7 +77,7 @@
     "envio": false
   },
   {
-    "id": 8,
+    "id": "8",
     "nombre": "Combo Twister Americano",
     "precio": 8700,
     "marca": "KFC",
@@ -88,7 +88,7 @@
     "envio": false
   },
   {
-    "id": 9,
+    "id":"9",
     "nombre": "Combo BBQ Bacon Burger",
     "precio": 9200,
     "marca": "KFC",
@@ -99,7 +99,7 @@
     "envio": false
   },
   {
-    "id": 10,
+    "id": "10",
     "nombre": "Combo Box Kentucky Coronel XL",
     "precio": 11200,
     "marca": "KFC",

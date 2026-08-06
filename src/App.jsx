@@ -5,6 +5,7 @@ import Footer from "./components/Footer"
 import Header from "./components/Header"
 import { Routes, Route } from "react-router-dom"
 import Nosotros from "./components/Nosotros"
+import Checkout from "./components/Checkout"
 
 const App = () => {
     return (
@@ -16,6 +17,7 @@ const App = () => {
                 <Route path="/nosotros" element={<Nosotros />} />
                 <Route path="/alta" element={<Alta />} />
                 <Route path="/carrito" element={<CarritoDeCompras />} />
+                <Route path="/checkout" element={<Checkout />} />
             </Routes>
             <Footer />
         </>
