@@ -1,9 +1,13 @@
-import { useContext, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import SinProductos from "./SinProductos";
-import { CartContext } from "./context/CartContext";
+import { useDispatch, useSelector } from "react-redux";
+import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION, ELIMINAR_PRODUCTO_ACTION } from "./redux/actions/ProductActions";
 
 const Alta = () => {
-    const {productos, agregarProductoContexto, editarProductoContexto, eliminarProductoContexto} = useContext(CartContext);
+    const productos = useSelector(state => state.products.productos);
+    const totalProductos = useSelector(state => state.products.total);
+    const dispatch = useDispatch();
+
     const [nombre, setNombre] = useState("Sandwich Deluxe");
     const [precio, setPrecio] = useState(14200);
     const [marca, setMarca] = useState("KFC");
@@ -32,13 +36,13 @@ const Alta = () => {
     }
 
     const agregarProducto = async () => {
-        const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
-        await agregarProductoContexto(producto);
+        const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};        
+        await dispatch(AGREGAR_PRODUCTO_ACTION(producto));
     }
 
     const editarProducto = async () => {
         const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
-        await editarProductoContexto(idProducto, producto);
+        await dispatch(EDITAR_PRODUCTO_ACTION(idProducto, producto));
         cancelarEdicion();
     } 
 
@@ -61,7 +65,7 @@ const Alta = () => {
         const respuesta = confirm("Desea eliminar el Producto: " + producto.nombre + "?");
 
         if (respuesta) {
-           await eliminarProductoContexto(id);
+           await dispatch(ELIMINAR_PRODUCTO_ACTION(id));
         }
     }
 
@@ -114,7 +118,7 @@ const Alta = () => {
                 </div>
             </div>
             <div className="row my-5">
-                {productos.length == 0 ? <SinProductos /> :
+                {totalProductos == 0 ? <SinProductos /> :
                 <table className="table">
                     <thead>
                         <tr>

@@ -91,7 +91,7 @@ const CartContextProvider = ({children}) => {
     }
 
     const decrementarItem = (id) => {
-         const producto = carrito.find(item => item.id == id);
+        const producto = carrito.find(item => item.id == id);
         
         if (producto.cantidad > 1) {
             producto.cantidad--;

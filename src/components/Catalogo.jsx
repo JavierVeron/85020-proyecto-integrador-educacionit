@@ -1,12 +1,13 @@
-import { useContext, useEffect, useState } from "react";
+import { useState } from "react";
 import Card from "./Card"
 import SinProductos from "./SinProductos";
-import { CartContext } from "./context/CartContext";
+import { useSelector } from "react-redux";
 
 const Catalogo = () => {
-    const {productos, totalProductos} = useContext(CartContext);
+    const productos = useSelector(state => state.products.productos);
+    const totalProductos = useSelector(state => state.products.total);
 
-    if (totalProductos() == 0) {
+    if (totalProductos == 0) {        
         return (
             <SinProductos />
         )
