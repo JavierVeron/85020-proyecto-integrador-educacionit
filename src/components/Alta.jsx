@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import SinProductos from "./SinProductos";
 import { useDispatch, useSelector } from "react-redux";
 import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION, ELIMINAR_PRODUCTO_ACTION } from "./redux/actions/ProductActions";
+import { ModalContext } from "./context/ModalContext";
 
 const Alta = () => {
+    const {mostrarNotificacion, mostrarModal} = useContext(ModalContext);
     const productos = useSelector(state => state.products.productos);
     const totalProductos = useSelector(state => state.products.total);
     const dispatch = useDispatch();
@@ -38,12 +40,14 @@ const Alta = () => {
     const agregarProducto = async () => {
         const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};        
         await dispatch(AGREGAR_PRODUCTO_ACTION(producto));
+        mostrarNotificacion("Se agregó el Producto!");
     }
 
     const editarProducto = async () => {
         const producto = {nombre, precio, marca, categoria, detalles, foto, stock, envio};
         await dispatch(EDITAR_PRODUCTO_ACTION(idProducto, producto));
         cancelarEdicion();
+        mostrarNotificacion("Se editó el Producto #" + idProducto, "warning");
     } 
 
     const editarItem = (id) => {
@@ -62,11 +66,9 @@ const Alta = () => {
 
     const eliminarItem = async (id) => {
         const producto = productos.find(item => item.id == id);
-        const respuesta = confirm("Desea eliminar el Producto: " + producto.nombre + "?");
-
-        if (respuesta) {
-           await dispatch(ELIMINAR_PRODUCTO_ACTION(id));
-        }
+        mostrarModal("Desea eliminar el Producto: " + producto.nombre + "?", "warning", async () => {
+            await dispatch(ELIMINAR_PRODUCTO_ACTION(id));
+        });
     }
 
     const cancelarEdicion = () => {

@@ -6,20 +6,23 @@ import Header from "./components/Header"
 import { Routes, Route } from "react-router-dom"
 import Nosotros from "./components/Nosotros"
 import Checkout from "./components/Checkout"
+import ModalContextProvider from "./components/context/ModalContext"
 
 const App = () => {
     return (
         <>
-            <Header />
-            <Routes>
-                <Route path="/" element={<Catalogo />} />
-                <Route path="/pedir" element={<Catalogo />} />
-                <Route path="/nosotros" element={<Nosotros />} />
-                <Route path="/alta" element={<Alta />} />
-                <Route path="/carrito" element={<CarritoDeCompras />} />
-                <Route path="/checkout" element={<Checkout />} />
-            </Routes>
-            <Footer />
+            <ModalContextProvider>
+                <Header />
+                <Routes>
+                    <Route path="/" element={<Catalogo />} />
+                    <Route path="/pedir" element={<Catalogo />} />
+                    <Route path="/nosotros" element={<Nosotros />} />
+                    <Route path="/alta" element={<Alta />} />
+                    <Route path="/carrito" element={<CarritoDeCompras />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                </Routes>
+                <Footer />
+            </ModalContextProvider>
         </>
     )
 }

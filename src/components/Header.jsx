@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom"
 import Logo from "./Logo"
 import NavBar from "./NavBar"
-import { useContext } from "react"
-import { CartContext } from "./context/CartContext"
+import { useSelector } from "react-redux"
 
 const Header = () => {
-    //const {totalProductosCarrito} = useContext(CartContext);
-    const totalProductosCarrito = 0;
+    const totalProductosCarrito = useSelector(state => state.cart.total);
 
     return (
         <div className="container my-5">

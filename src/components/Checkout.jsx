@@ -1,10 +1,14 @@
-import { useContext, useState } from "react"
-import { CartContext } from "./context/CartContext";
+import { useState } from "react"
 import { Link } from "react-router-dom";
 import CarritoVacio from "./CarritoVacio";
+import { useDispatch, useSelector } from "react-redux";
+import { GENERAR_PEDIDO_ACTION, VACIAR_CARRITO_ACTION } from "./redux/actions/CartActions";
 
 const Checkout = () => {
-    const {carrito, vaciarCarrito, totalProductosCarrito, sumaProductosCarrito, generarPedidoContexto} = useContext(CartContext);
+    const carrito = useSelector(state => state.cart.carrito);
+    const totalProductosCarrito = useSelector(state => state.cart.total);
+    const sumaProductosCarrito = useSelector(state => state.cart.suma);
+    const dispatch = useDispatch();
     const [nombre, setNombre] = useState("");
     const [email, setEmail] = useState("");
     const [telefono, setTelefono] = useState("");
@@ -14,13 +18,17 @@ const Checkout = () => {
         const productos = carrito.map(item => ({id:item.id, nombre:item.nombre, precio:item.precio, cantidad:item.cantidad}));
         const fechaActual = new Date();
         const fecha = `${fechaActual.getDate()}-${fechaActual.getMonth()+1}-${fechaActual.getHours()} ${fechaActual.getHours()}:${fechaActual.getMinutes()}:${fechaActual.getSeconds()}`; // DD-MM-AAAA H:M:S
-        const total = sumaProductosCarrito();
+        const total = sumaProductosCarrito;
         const pedido = {comprador, productos, fecha, total};
-        await generarPedidoContexto(pedido);
+        dispatch(GENERAR_PEDIDO_ACTION(pedido));
         vaciarCarrito();
     }
 
-    if (totalProductosCarrito() == 0) {
+    const vaciarCarrito = () => {
+        dispatch(VACIAR_CARRITO_ACTION);
+    }
+
+    if (totalProductosCarrito == 0) {
         return (
             <CarritoVacio />
         )
@@ -59,14 +67,17 @@ const Checkout = () => {
                                             <p><b>{item.nombre}</b><br /><span className="text-secondary fw-light">{item.detalles.slice(0, 50) + "..."}</span></p>
                                         </td>
                                         <td>
+                                            <p>x{item.cantidad}</p>
+                                        </td>
+                                        <td>
                                             <p><b>${item.precio * item.cantidad}</b><br /><span className="text-secondary">${item.precio}</span></p>
                                         </td>
                                     </tr>
                                 ))
                             }
                             <tr>
-                                <td colSpan={2}><b>Total a Pagar</b></td>
-                                <td><b>${sumaProductosCarrito()}</b></td>
+                                <td colSpan={3}><b>Total a Pagar</b></td>
+                                <td><b>${sumaProductosCarrito}</b></td>
                             </tr>
                         </tbody>
                     </table>
