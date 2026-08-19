@@ -1,12 +1,21 @@
 import { applyMiddleware, createStore } from "redux";
-import createSagaMiddleware from "redux-saga"
-import RootReducer from "../reducers/RootReducer"
-import mySaga from "./sagas.js"
+import { all } from 'redux-saga/effects';
+import createSagaMiddleware from "redux-saga";
+import RootReducer from "../reducers/RootReducer";
+import productSaga from "./productSaga.js";
+import cartSaga from "./cartSaga.js";
 
 const sagaMiddleware = createSagaMiddleware();
 
 const store = createStore(RootReducer, applyMiddleware(sagaMiddleware));
 
-sagaMiddleware.run(mySaga);
+function* rootSaga() {
+    yield all([
+        productSaga(),
+        cartSaga()
+    ]);
+}
+
+sagaMiddleware.run(rootSaga);
 
 export default store;

@@ -1,14 +1,18 @@
 import { useContext, useEffect, useState } from "react"
 import SinProductos from "./SinProductos";
 import { useDispatch, useSelector } from "react-redux";
-import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION, ELIMINAR_PRODUCTO_ACTION } from "./redux/actions/ProductActions";
+import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION, ELIMINAR_PRODUCTO_ACTION, OBTENER_PRODUCTOS_ACTION } from "./redux/actions/ProductActions";
 import { ModalContext } from "./context/ModalContext";
+import Loading from "./Loading";
 
 const Alta = () => {
     const {mostrarNotificacion, mostrarModal} = useContext(ModalContext);
-    const productos = useSelector(state => state.products.productos);
-    const totalProductos = useSelector(state => state.products.total);
     const dispatch = useDispatch();
+    const { productos, loading, error, total } = useSelector((state) => state.products);
+
+    useEffect(() => {
+        dispatch(OBTENER_PRODUCTOS_ACTION());
+    }, [dispatch]);
 
     const [nombre, setNombre] = useState("Sandwich Deluxe");
     const [precio, setPrecio] = useState(14200);
@@ -77,6 +81,12 @@ const Alta = () => {
         limpiarFormulario();
     }
 
+    if (loading) {
+        return (
+            <Loading />
+        )
+    }
+
     return (
         <div className="container">
             <div className="row">
@@ -120,7 +130,7 @@ const Alta = () => {
                 </div>
             </div>
             <div className="row my-5">
-                {totalProductos == 0 ? <SinProductos /> :
+                {total == 0 ? <SinProductos /> :
                 <table className="table">
                     <thead>
                         <tr>

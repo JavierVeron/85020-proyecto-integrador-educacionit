@@ -2,13 +2,12 @@ import { useState } from "react"
 import { Link } from "react-router-dom";
 import CarritoVacio from "./CarritoVacio";
 import { useDispatch, useSelector } from "react-redux";
-import { GENERAR_PEDIDO_ACTION, VACIAR_CARRITO_ACTION } from "./redux/actions/CartActions";
+import { GENERAR_PEDIDO_ACTION } from "./redux/actions/CartActions";
+import Loading from "./Loading";
 
 const Checkout = () => {
-    const carrito = useSelector(state => state.cart.carrito);
-    const totalProductosCarrito = useSelector(state => state.cart.total);
-    const sumaProductosCarrito = useSelector(state => state.cart.suma);
     const dispatch = useDispatch();
+    const { carrito, loading, error, total, suma, pedidoRealizado } = useSelector((state) => state.cart);
     const [nombre, setNombre] = useState("");
     const [email, setEmail] = useState("");
     const [telefono, setTelefono] = useState("");
@@ -18,17 +17,32 @@ const Checkout = () => {
         const productos = carrito.map(item => ({id:item.id, nombre:item.nombre, precio:item.precio, cantidad:item.cantidad}));
         const fechaActual = new Date();
         const fecha = `${fechaActual.getDate()}-${fechaActual.getMonth()+1}-${fechaActual.getHours()} ${fechaActual.getHours()}:${fechaActual.getMinutes()}:${fechaActual.getSeconds()}`; // DD-MM-AAAA H:M:S
-        const total = sumaProductosCarrito;
+        const total = suma;
         const pedido = {comprador, productos, fecha, total};
         dispatch(GENERAR_PEDIDO_ACTION(pedido));
-        vaciarCarrito();
     }
 
-    const vaciarCarrito = () => {
-        dispatch(VACIAR_CARRITO_ACTION);
+    if (loading) {
+        return (
+            <Loading />
+        )
     }
 
-    if (totalProductosCarrito == 0) {
+    if (pedidoRealizado) {
+        return (
+            <div className="container my-5">
+                <div className="row">
+                    <div className="col text-center">
+                        <h1>Gracias por tu Compra!</h1>
+                        <h3>Tu pedido fue realizado exitosamente!</h3>
+                        <p><Link to={"/"} className="btn btn-dark rounded-pill px-5">Voler al Menú Principal</Link></p>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    if (pedidoRealizadototal == 0) {
         return (
             <CarritoVacio />
         )
@@ -77,7 +91,7 @@ const Checkout = () => {
                             }
                             <tr>
                                 <td colSpan={3}><b>Total a Pagar</b></td>
-                                <td><b>${sumaProductosCarrito}</b></td>
+                                <td><b>${suma}</b></td>
                             </tr>
                         </tbody>
                     </table>

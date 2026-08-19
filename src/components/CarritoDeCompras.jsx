@@ -4,13 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { DECREMENTAR_ITEM_ACTION, ELIMINAR_PRODUCTO_CARRITO_ACTION, INCREMENTAR_ITEM_ACTION, VACIAR_CARRITO_ACTION } from "./redux/actions/CartActions";
 import { useContext } from "react";
 import { ModalContext } from "./context/ModalContext";
+import Loading from "./Loading";
 
 const CarritoDeCompras = () => {
     const {mostrarNotificacion} = useContext(ModalContext);
-    const carrito = useSelector(state => state.cart.carrito);
-    const totalProductosCarrito = useSelector(state => state.cart.total);
-    const sumaProductosCarrito = useSelector(state => state.cart.suma);
     const dispatch = useDispatch();
+    const { carrito, loading, error, total, suma } = useSelector((state) => state.cart);
 
     const eliminarProductoDelCarrito = (id) => {
         dispatch(ELIMINAR_PRODUCTO_CARRITO_ACTION(id));
@@ -30,7 +29,13 @@ const CarritoDeCompras = () => {
         dispatch(DECREMENTAR_ITEM_ACTION(id));
     }
 
-    if (totalProductosCarrito == 0) {
+    if (loading) {
+        return (
+            <Loading />
+        )
+    }
+
+    if (total == 0) {
         return (
             <CarritoVacio />
         )
@@ -70,7 +75,7 @@ const CarritoDeCompras = () => {
                             }
                             <tr>
                                 <td colSpan={2}><b>Total a Pagar</b></td>
-                                <td><b>${sumaProductosCarrito}</b></td>
+                                <td><b>${suma}</b></td>
                                 <td colSpan={2} className="text-end"><Link to={"/checkout"} className="btn btn-sm btn-dark fw-bold rounded-pill px-3">Checkout</Link></td>
                             </tr>
                         </tbody>

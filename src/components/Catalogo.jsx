@@ -1,13 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "./Card"
 import SinProductos from "./SinProductos";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import Loading from "./Loading";
+import { OBTENER_PRODUCTOS_ACTION } from "./redux/actions/ProductActions";
 
 const Catalogo = () => {
-    const productos = useSelector(state => state.products.productos);
-    const totalProductos = useSelector(state => state.products.total);
+    const dispatch = useDispatch();
+    const { productos, loading, error, total } = useSelector((state) => state.products);
 
-    if (totalProductos == 0) {        
+    useEffect(() => {
+        dispatch(OBTENER_PRODUCTOS_ACTION());
+    }, [dispatch]);
+
+    if (loading) {
+        return (
+            <Loading />
+        )
+    }
+
+    if (total == 0) {
         return (
             <SinProductos />
         )

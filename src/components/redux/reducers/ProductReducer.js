@@ -1,42 +1,37 @@
-import cursosJSON from "../../../assets/productos.json"
-import { AGREGAR_PRODUCTO, EDITAR_PRODUCTO, ELIMINAR_PRODUCTO } from "../types/ProductTypes"
+import { AGREGAR_PRODUCTO, AGREGAR_PRODUCTO_OK, EDITAR_PRODUCTO, EDITAR_PRODUCTO_OK, ELIMINAR_PRODUCTO, ELIMINAR_PRODUCTO_OK, ERROR_PRODUCTOS_API, OBTENER_PRODUCTOS, OBTENER_PRODUCTOS_OK } from "../types/ProductTypes"
 
-const initialState = {
-    productos:cursosJSON,
-    total:cursosJSON.length
+const calcularTotal = (productos) => {
+    return productos.length;
 }
 
-const ProductReducer = (state = initialState, action) => {
-    let id, producto, productos, total;
+const initialState = {
+    productos:[],
+    loading:false,
+    error:null,
+    total:0
+};
 
-    switch(action.type) {        
-        case AGREGAR_PRODUCTO:            
-            id = state.productos.length + 1;
-            producto = {id, ...action.payload};
-            productos = [...state.productos, producto];
-            total = productos.length;
-            console.log("Se agregó el Producto #" + id);
-            
-            return {...state, productos, total};
+const ProductReducer = (state = initialState, action) => {    
+    switch(action.type) {     
+        case OBTENER_PRODUCTOS:
+        case AGREGAR_PRODUCTO:
         case EDITAR_PRODUCTO:
-            producto = state.productos.find(item => item.id == action.payload.id);
-            producto.nombre = action.payload.producto.nombre;
-            producto.precio = action.payload.producto.precio;
-            producto.marca = action.payload.producto.marca;
-            producto.categoria = action.payload.producto.categoria;
-            producto.detalles = action.payload.producto.detalles;
-            producto.foto = action.payload.producto.foto;
-            producto.stock = action.payload.producto.stock;
-            producto.envio = action.payload.producto.envio;
-            console.log("Se editó el Producto #" + action.payload.id);
-
-            return {...state};
-        case ELIMINAR_PRODUCTO:            
-            productos = state.productos.filter(item => item.id != action.payload);            
-            total = productos.length;
-            console.log("Se eliminó el Producto #" + action.payload);
-
-            return {...state, productos, total};
+        case ELIMINAR_PRODUCTO:
+            return {...state, loading:true, error:false}
+        case OBTENER_PRODUCTOS_OK:
+            return {...state, loading:false, productos:action.payload, total:calcularTotal(action.payload)};
+        case AGREGAR_PRODUCTO_OK: {
+            const productos = [...state.productos, action.payload];
+            return {...state, loading:false, productos, total:calcularTotal(productos)};
+        }
+        case EDITAR_PRODUCTO_OK:
+            return {...state, loading:false, productos:state.productos.map((item) => item.id === action.payload.id ? action.payload : item)};
+        case ELIMINAR_PRODUCTO_OK: {
+            const productos = state.productos.filter((item) => item.id !== action.payload);
+            return {...state, loading:false, productos, total:calcularTotal(productos)};
+        }
+        case ERROR_PRODUCTOS_API:
+            return {...state, loading:false, error:action.payload};
         default:
             return state;
     }
